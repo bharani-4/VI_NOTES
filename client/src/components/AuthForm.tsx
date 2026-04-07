@@ -1,5 +1,5 @@
 //for registration purpose
-//defined our own type named User 
+//defined our own type named User
 type User = {
   name: string;
   email: string;
@@ -7,10 +7,10 @@ type User = {
 };
 
 type Props = {
-  form: User;//recieves a var of type User
+  form: User; // receives a var of type User
   isRegisterMode: boolean;
   error: string;
-  updateForm: (key: keyof User, value: string) => void;//update form only it is key of user
+  updateForm: (key: keyof User, value: string) => void;
   handleAuth: () => void;
   toggleMode: () => void;
 };
@@ -22,7 +22,6 @@ export default function AuthForm({
   updateForm,
   handleAuth,
   toggleMode,
-  //  This directly extracts props intsead of using prop.gorm
 }: Props) {
   return (
     <div
@@ -33,7 +32,6 @@ export default function AuthForm({
         alignItems: "center",
         background: "#0f1220",
       }}
-      //flex-Makes inputs vertical.
     >
       <div
         style={{
@@ -44,16 +42,29 @@ export default function AuthForm({
           boxShadow: "0 10px 30px rgba(0,0,0,0.2)",
         }}
       >
-        <h1 style={{ textAlign: "center", marginBottom: "10px",  color:"blue"}}>
+        <h1
+          style={{
+            textAlign: "center",
+            marginBottom: "10px",
+            color: "blue",
+          }}
+        >
           Vi-Notes
         </h1>
-        <h2 style={{ textAlign: "center", marginBottom: "20px", color:"black", marginTop:"25px"}}>
+
+        <h2
+          style={{
+            textAlign: "center",
+            marginBottom: "20px",
+            color: "black",
+            marginTop: "25px",
+          }}
+        >
           {isRegisterMode ? "Register" : "Login"}
         </h2>
 
         <div style={{ display: "flex", flexDirection: "column", gap: "15px" }}>
           {isRegisterMode && (
-            //taking input
             <input
               type="text"
               placeholder="Full Name"
@@ -83,6 +94,7 @@ export default function AuthForm({
             type="password"
             placeholder="Password"
             value={form.password}
+            minLength={6}
             onChange={(e) => updateForm("password", e.target.value)}
             style={{
               padding: "12px",
@@ -90,7 +102,19 @@ export default function AuthForm({
               border: "1px solid #ccc",
             }}
           />
-          
+
+          {isRegisterMode && (
+            <p
+              style={{
+                fontSize: "12px",
+                color: "gray",
+                marginTop: "-8px",
+              }}
+            >
+              Password must be at least 6 characters long
+            </p>
+          )}
+
           {error && <p style={{ color: "red" }}>{error}</p>}
 
           <button
